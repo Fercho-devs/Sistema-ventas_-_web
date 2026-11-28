@@ -46,7 +46,10 @@
             </div>
             <div class="mb-3">
                 <label asp-for="Correo" class="form-label">Correo</label>
-                <input asp-for="Correo" class="form-control" />
+                <input asp-for="Correo" class="form-control" type="email"
+                       pattern="[a-zA-Z0-9]+@@gmail\.com"
+                       title="Solo letras y números antes de @@, debe terminar en @@gmail.com"
+                       placeholder="ejemplo@gmail.com" />
                 <span asp-validation-for="Correo" class="text-danger small"></span>
             </div>
             <div class="mb-3">

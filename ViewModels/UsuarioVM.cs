@@ -21,7 +21,8 @@ namespace SistemaWeb_Ventas.ViewModels
         public string? Direccion { get; set; }
 
         [Required(ErrorMessage = "El correo es obligatorio")]
-        [EmailAddress(ErrorMessage = "Formato inválido")]
+        [RegularExpression(@"^[a-zA-Z0-9]+@gmail\.com$",
+            ErrorMessage = "El correo solo puede tener letras y números antes de @, y debe terminar en @gmail.com")]
         public string Correo { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "La contraseña es obligatoria")]

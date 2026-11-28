@@ -34,11 +34,22 @@ namespace SistemaWeb_Ventas.Controllers
         }
 
         [Authorize(Roles = "Cliente")]
-        public async Task<IActionResult> Catalogo()
+        public async Task<IActionResult> Catalogo(string? categoria)
         {
             if (GetRol() != "Cliente") return RedirectToAction("Index", "Login");
-            var productos = await _db.Productos.Include(p => p.Categoria)
-                .Where(p => p.Activo && p.Stock > 0).ToListAsync();
+
+            var consulta = _db.Productos.Include(p => p.Categoria)
+                .Where(p => p.Activo && p.Stock > 0);
+
+            // Filtrar por categoría si se especifica
+            if (!string.IsNullOrWhiteSpace(categoria))
+            {
+                consulta = consulta.Where(p => p.Categoria != null &&
+                    p.Categoria.NombreCategoria.ToLower() == categoria.ToLower());
+            }
+
+            var productos = await consulta.ToListAsync();
+            ViewBag.CategoriaSeleccionada = categoria;
             return View(productos);
         }
 
